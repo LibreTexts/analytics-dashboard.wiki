@@ -17,4 +17,4 @@ The metatag and pageinfo uploads pull data from the MindTouch api.
 
   These functions will work best when run separately due to them being asynchronous.
 The ADAPT data upload can happen every day, but most other uploads really only need to happen once at the beginning of a quarter.
-The gradebook data upload may happen multiple times during a quarter to have a more accurate picture of current grades, but best practice would be to pass an array of specific courses to be updated as a parameter in the data uploading function so that past courses are not overwritten.
+The gradebook data upload may happen multiple times during a quarter to have a more accurate picture of current grades, but best practice would be to pass an array of specific courses to be updated as a parameter in the data uploading function so that past courses are not overwritten.  This upload should also be run after the ADAPT upload, as the gradebook upload pulls data from the ADAPT database collection to be able to use in its own data.
