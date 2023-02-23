@@ -13,4 +13,8 @@ node -e 'require("./uploadData.js").uploadAdaptData()'
 ```
 See uploadData.js for more function options and details.  The functions can also be called through a script.
 The adapt, enrollment, and gradebook data uploads all pull data from ADAPT endpoints.  
-The metatag and pageinfo uploads pull data from the MindTouch api.
+The metatag and pageinfo uploads pull data from the MindTouch api.  
+
+  These functions will work best when run separately due to them being asynchronous.
+The ADAPT data upload can happen every day, but most other uploads really only need to happen once at the beginning of a quarter.
+The gradebook data upload may happen multiple times during a quarter to have a more accurate picture of current grades, but best practice would be to pass an array of specific courses to be updated as a parameter in the data uploading function so that past courses are not overwritten.
